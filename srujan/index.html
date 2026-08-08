@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ChurnShield AI | Customer Churn Intelligence & Risk Predictor</title>
+  <meta name="description" content="Supervised machine learning application for real-time customer churn prediction, algorithm comparison, and retention strategies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <div class="brand-icon">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
+          </svg>
+        </div>
+        ChurnShield AI
+      </a>
+      <ul class="nav-links">
+        <li><a class="nav-link active" onclick="scrollToSection('predictor')">AI Predictor</a></li>
+        <li><a class="nav-link" onclick="scrollToSection('analytics')">Model Analytics</a></li>
+        <li><a class="nav-link" onclick="scrollToSection('database')">Customer Database</a></li>
+        <li><a class="nav-link" onclick="scrollToSection('insights')">Insights</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Header -->
+    <section class="page-header">
+      <h1 class="page-title">Customer Churn Intelligence Engine</h1>
+      <p class="page-subtitle">Evaluate risk scores in real-time, inspect machine learning model benchmarks, and trigger high-converting retention actions.</p>
+    </section>
+
+    <!-- Predictor Grid Section -->
+    <section id="predictor" class="grid-predictor">
+      <!-- Input Parameters Card -->
+      <div class="glass">
+        <div class="card-header">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+            Customer Parameters
+          </h2>
+          <span style="font-size:0.8rem; color:var(--accent-cyan); cursor:pointer;" onclick="resetForm()">Reset Defaults</span>
+        </div>
+        <div class="card-body">
+          <form id="churn-form" oninput="calculateChurnRisk()">
+            <div class="form-grid">
+              
+              <!-- Tenure Slider -->
+              <div class="form-group full-width">
+                <label>Tenure (Months): <span class="label-val" id="val-tenure">14</span></label>
+                <input type="range" id="input-tenure" min="1" max="72" value="14" oninput="document.getElementById('val-tenure').innerText = this.value">
+              </div>
+
+              <!-- Monthly Charges Slider -->
+              <div class="form-group full-width">
+                <label>Monthly Charges ($): <span class="label-val" id="val-monthly">$75.00</span></label>
+                <input type="range" id="input-monthly" min="20" max="120" step="1" value="75" oninput="document.getElementById('val-monthly').innerText = '$' + parseFloat(this.value).toFixed(2); syncTotalCharges();">
+              </div>
+
+              <!-- Support Calls -->
+              <div class="form-group">
+                <label>Support Calls</label>
+                <input type="number" id="input-calls" min="0" max="10" value="3">
+              </div>
+
+              <!-- Customer Age -->
+              <div class="form-group">
+                <label>Customer Age</label>
+                <input type="number" id="input-age" min="18" max="90" value="45">
+              </div>
+
+              <!-- Contract Type -->
+              <div class="form-group">
+                <label>Contract Type</label>
+                <select id="input-contract">
+                  <option value="Month-to-month" selected>Month-to-month</option>
+                  <option value="One year">One year</option>
+                  <option value="Two year">Two year</option>
+                </select>
+              </div>
+
+              <!-- Internet Service -->
+              <div class="form-group">
+                <label>Internet Service</label>
+                <select id="input-internet">
+                  <option value="Fiber optic" selected>Fiber optic</option>
+                  <option value="DSL">DSL</option>
+                  <option value="No">No Internet</option>
+                </select>
+              </div>
+
+              <!-- Tech Support -->
+              <div class="form-group">
+                <label>Tech Support Add-on</label>
+                <select id="input-techsupport">
+                  <option value="No" selected>No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+
+              <!-- Online Security -->
+              <div class="form-group">
+                <label>Online Security Add-on</label>
+                <select id="input-security">
+                  <option value="No" selected>No</option>
+                  <option value="Yes">Yes</option>
+                </select>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="form-group full-width">
+                <label>Payment Method</label>
+                <select id="input-payment">
+                  <option value="Electronic check" selected>Electronic check</option>
+                  <option value="Mailed check">Mailed check</option>
+                  <option value="Bank transfer">Bank transfer</option>
+                  <option value="Credit card">Credit card</option>
+                </select>
+              </div>
+
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Real-time Result Output Card -->
+      <div class="glass result-card">
+        <div class="card-header" style="width:100%;">
+          <h2 class="card-title">
+            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            AI Churn Probability
+          </h2>
+          <span style="font-size:0.8rem; color:var(--text-dim);" id="model-name-label">Logistic Regression Baseline</span>
+        </div>
+
+        <div class="card-body" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+          <!-- SVG Circular Gauge -->
+          <div class="gauge-container">
+            <svg class="gauge-svg" viewBox="0 0 200 200">
+              <circle class="gauge-bg" cx="100" cy="100" r="90"></circle>
+              <circle id="gauge-bar" class="gauge-progress" cx="100" cy="100" r="90"></circle>
+            </svg>
+            <div class="gauge-center-text">
+              <div class="gauge-score" id="risk-score">68%</div>
+              <div class="gauge-label">Risk Probability</div>
+            </div>
+          </div>
+
+          <div id="risk-badge" class="badge badge-high">⚠️ HIGH CHURN RISK</div>
+
+          <!-- Risk Insights Drivers -->
+          <div class="insights-box">
+            <div id="driver-1" class="insight-item negative">⚡ <b>Month-to-month contract</b> elevates risk by +32%</div>
+            <div id="driver-2" class="insight-item negative">📞 <b>3 Support Calls</b> signals recent dissatisfaction (+24%)</div>
+            <div id="driver-3" class="insight-item positive">🛡️ <b>Higher tenure</b> provides +12% retention stability</div>
+          </div>
+
+          <!-- Recommended Action -->
+          <div class="recommendation-banner" id="rec-banner">
+            <h4>💡 Recommended Retention Action</h4>
+            <p id="rec-text">Offer 20% discount on a 1-Year Contract upgrade and assign priority tech support assistance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Model Selection & Analytics Section -->
+    <section id="analytics" class="glass">
+      <div class="card-header">
+        <h2 class="card-title">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          Supervised Classification Model Comparison
+        </h2>
+        <span style="font-size:0.85rem; color:var(--accent-cyan);">5-Fold CV & Holdout Evaluation</span>
+      </div>
+
+      <!-- Navigation Tabs for Models -->
+      <div class="tabs-nav">
+        <button class="tab-btn active" onclick="switchTab('tab-lr')">Logistic Regression</button>
+        <button class="tab-btn" onclick="switchTab('tab-gb')">Gradient Boosting</button>
+        <button class="tab-btn" onclick="switchTab('tab-rf')">Random Forest</button>
+        <button class="tab-btn" onclick="switchTab('tab-svc')">Support Vector Machine (SVC)</button>
+      </div>
+
+      <!-- Tab Content: Logistic Regression -->
+      <div id="tab-lr" class="tab-content active">
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-card-title">Accuracy</div><div class="metric-card-value">74.17%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Precision</div><div class="metric-card-value">69.39%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Recall</div><div class="metric-card-value">68.00%</div></div>
+          <div class="metric-card"><div class="metric-card-title">F1-Score</div><div class="metric-card-value">0.6869</div></div>
+          <div class="metric-card"><div class="metric-card-title">ROC-AUC</div><div class="metric-card-value">0.7951</div></div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1rem;">
+          <b>Logistic Regression</b> achieved the highest overall score on the unseen holdout test set with a 0.7951 ROC-AUC. Its calibrated probabilistic predictions provide an optimal baseline for linear feature boundaries.
+        </p>
+      </div>
+
+      <!-- Tab Content: Gradient Boosting -->
+      <div id="tab-gb" class="tab-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-card-title">Accuracy</div><div class="metric-card-value">70.00%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Precision</div><div class="metric-card-value">64.58%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Recall</div><div class="metric-card-value">62.00%</div></div>
+          <div class="metric-card"><div class="metric-card-title">F1-Score</div><div class="metric-card-value">0.6327</div></div>
+          <div class="metric-card"><div class="metric-card-title">ROC-AUC</div><div class="metric-card-value">0.7691</div></div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1rem;">
+          <b>Gradient Boosting Classifier</b> builds sequential decision trees to capture non-linear feature interactions, such as the interaction between high support calls and short contract tenure.
+        </p>
+      </div>
+
+      <!-- Tab Content: Random Forest -->
+      <div id="tab-rf" class="tab-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-card-title">Accuracy</div><div class="metric-card-value">67.08%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Precision</div><div class="metric-card-value">61.54%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Recall</div><div class="metric-card-value">56.00%</div></div>
+          <div class="metric-card"><div class="metric-card-title">F1-Score</div><div class="metric-card-value">0.5864</div></div>
+          <div class="metric-card"><div class="metric-card-title">ROC-AUC</div><div class="metric-card-value">0.7358</div></div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1rem;">
+          <b>Random Forest Classifier</b> uses 150 bagged decision trees to minimize prediction variance and isolate key feature split nodes.
+        </p>
+      </div>
+
+      <!-- Tab Content: SVC -->
+      <div id="tab-svc" class="tab-content">
+        <div class="metrics-grid">
+          <div class="metric-card"><div class="metric-card-title">Accuracy</div><div class="metric-card-value">72.50%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Precision</div><div class="metric-card-value">69.32%</div></div>
+          <div class="metric-card"><div class="metric-card-title">Recall</div><div class="metric-card-value">61.00%</div></div>
+          <div class="metric-card"><div class="metric-card-title">F1-Score</div><div class="metric-card-value">0.6489</div></div>
+          <div class="metric-card"><div class="metric-card-title">ROC-AUC</div><div class="metric-card-value">0.7565</div></div>
+        </div>
+        <p style="color:var(--text-muted); font-size:0.92rem; margin-bottom:1rem;">
+          <b>Support Vector Classifier (RBF Kernel)</b> creates a non-linear maximum-margin hyperplane in high-dimensional continuous feature space.
+        </p>
+      </div>
+
+      <!-- Charts Gallery Row -->
+      <div class="card-body" style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem;">
+        <div>
+          <h4 style="font-size:0.95rem; color:var(--accent-cyan); margin-bottom:0.75rem;">ROC-AUC Curves Comparison</h4>
+          <img src="roc_curves.png" alt="ROC Curves" style="width:100%; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+        </div>
+        <div>
+          <h4 style="font-size:0.95rem; color:var(--accent-cyan); margin-bottom:0.75rem;">Top Feature Importance Drivers</h4>
+          <img src="feature_importance.png" alt="Feature Importance" style="width:100%; border-radius:var(--radius-md); border:1px solid var(--border-color);">
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Database Section -->
+    <section id="database" class="glass">
+      <div class="card-header">
+        <h2 class="card-title">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+          Customer Portfolio Database & Batch AI Scoring
+        </h2>
+        <button class="btn" onclick="openAddModal()">+ Add Customer Profile</button>
+      </div>
+
+      <div class="card-body">
+        <div class="table-controls">
+          <input type="text" id="table-search" class="search-box" placeholder="🔍 Search by Contract, Payment, or Internet service..." oninput="filterTable()">
+          <select id="table-filter-risk" onchange="filterTable()">
+            <option value="all">All Risk Tiers</option>
+            <option value="high">High Risk (≥60%)</option>
+            <option value="low">Low Risk (&lt;60%)</option>
+          </select>
+          <select id="table-filter-contract" onchange="filterTable()">
+            <option value="all">All Contracts</option>
+            <option value="Month-to-month">Month-to-month</option>
+            <option value="One year">One year</option>
+            <option value="Two year">Two year</option>
+          </select>
+        </div>
+
+        <div class="table-wrapper">
+          <table id="customer-table">
+            <thead>
+              <tr>
+                <th>Customer ID</th>
+                <th>Age</th>
+                <th>Tenure</th>
+                <th>Monthly ($)</th>
+                <th>Contract</th>
+                <th>Support Calls</th>
+                <th>AI Risk Score</th>
+                <th>Status Badge</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="table-body">
+              <!-- Populated via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Insights Section -->
+    <section id="insights" class="glass">
+      <div class="card-header">
+        <h2 class="card-title">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Model Architecture & Executive Insights
+        </h2>
+      </div>
+      <div class="card-body" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap:1.5rem;">
+        <div class="insight-item">
+          <h4 style="color:var(--accent-cyan); margin-bottom:0.3rem;">📊 5-Fold Stratified Cross-Validation</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Ensures hyperparameter robustness across 5 non-overlapping training splits while maintaining identical ~40% target churn proportions in each fold.</p>
+        </div>
+        <div class="insight-item">
+          <h4 style="color:var(--accent-emerald); margin-bottom:0.3rem;">⚙️ Zero Data Leakage Pipelines</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">Numerical scaling (`StandardScaler`) and categorical encoding (`OneHotEncoder`) are strictly computed inside training splits using `ColumnTransformer` pipelines.</p>
+        </div>
+        <div class="insight-item">
+          <h4 style="color:var(--accent-amber); margin-bottom:0.3rem;">🎯 Retention ROI Optimization</h4>
+          <p style="font-size:0.88rem; color:var(--text-muted);">By targeting customers with churn risk ≥ 60%, marketing teams can reduce customer acquisition costs while maximizing lifetime value (LTV).</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Customer Modal -->
+  <div id="add-modal" class="modal-overlay">
+    <div class="glass modal-card">
+      <div class="card-header">
+        <h2 class="card-title">Add New Customer Profile</h2>
+        <span style="cursor:pointer; color:var(--text-dim);" onclick="closeAddModal()">✕</span>
+      </div>
+      <div class="card-body">
+        <form id="add-customer-form" onsubmit="handleAddCustomer(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Age</label>
+              <input type="number" id="m-age" value="38" required>
+            </div>
+            <div class="form-group">
+              <label>Tenure (Months)</label>
+              <input type="number" id="m-tenure" value="12" required>
+            </div>
+            <div class="form-group">
+              <label>Monthly Charges ($)</label>
+              <input type="number" step="0.01" id="m-monthly" value="85.50" required>
+            </div>
+            <div class="form-group">
+              <label>Support Calls</label>
+              <input type="number" id="m-calls" value="2" required>
+            </div>
+            <div class="form-group full-width">
+              <label>Contract Type</label>
+              <select id="m-contract">
+                <option value="Month-to-month">Month-to-month</option>
+                <option value="One year">One year</option>
+                <option value="Two year">Two year</option>
+              </select>
+            </div>
+          </div>
+          <div style="display:flex; justify-content:flex-end; gap:1rem; margin-top:1.5rem;">
+            <button type="button" class="btn btn-secondary" onclick="closeAddModal()">Cancel</button>
+            <button type="submit" class="btn">Calculate & Add Profile</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>ChurnShield AI &copy; 2026. Built with Vanilla JS & Scikit-Learn Supervised Classification Pipelines.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
